@@ -1,0 +1,132 @@
+lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MindQuest — Electronics Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="co<!doctype html>
+<html ntainer">
+    <!-- LOGIN / REGISTER -->
+    <section id="auth-screen" class="card center">
+      <h1>MindQuest</h1>
+      <p class="muted">Electronics Quiz Platform</p>
+
+      <div id="auth-forms">
+        <div class="auth-box">
+          <h3>Register</h3>
+          <input id="reg-username" placeholder="Username" />
+          <input id="reg-password" type="password" placeholder="Password" />
+          <button id="register-btn">Register</button>
+        </div>
+        <div class="auth-box">
+          <h3>Login</h3>
+          <input id="login-username" placeholder="Username" />
+          <input id="login-password" type="password" placeholder="Password" />
+          <button id="login-btn">Login</button>
+        </div>
+      </div>
+      <p class="muted">Or continue as <button id="guest-btn" class="linkish">Guest</button></p>
+    </section>
+
+    <!-- START SCREEN -->
+    <section id="start-screen" class="card hidden">
+      <h2 id="welcome-user">Welcome</h2>
+      <p id="start-desc">Test your electronics knowledge. Timer is for the whole quiz.</p>
+      <div class="controls">
+        <label>
+          Total time (minutes):
+          <input id="timer-minutes" type="number" min="1" value="5" style="width:70px" />
+        </label>
+        <label>
+          Choose quiz:
+          <select id="quiz-select"></select>
+        </label>
+      </div>
+      <div class="buttons">
+        <button id="start-quiz-btn" class="primary">Start Quiz</button>
+        <button id="manage-quiz-btn">Create / Manage Quiz</button>
+        <button id="logout-btn" class="danger">Logout</button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="card hidden">
+      <div class="topbar">
+        <div id="question-progress">Question <span id="q-index">1</span> / <span id="q-total">20</span></div>
+        <div id="timer">00:00</div>
+      </div>
+
+      <div id="question-area">
+        <h3 id="question-text">Question text</h3>
+        <div id="choices" class="choices"></div>
+      </div>
+
+      <div class="nav">
+        <button id="prev-btn">Previous</button>
+        <button id="next-btn" class="primary">Next</button>
+        <button id="submit-btn" class="success">Submit Quiz</button>
+      </div>
+    </section>
+
+    <!-- SCORE SCREEN -->
+    <section id="score-screen" class="card hidden center">
+      <h2>Result</h2>
+      <p id="score-text"></p>
+      <p id="details-text" class="muted"></p>
+      <div class="buttons">
+        <button id="retry-btn">Take Quiz Again</button>
+        <button id="back-home-btn">Back to Home</button>
+      </div>
+    </section>
+
+    <!-- QUIZ MANAGEMENT / ADD QUESTIONS -->
+    <section id="manage-screen" class="card hidden">
+      <h2>Create / Edit Quiz</h2>
+      <p class="muted">Create a new quiz or add questions to existing ones. All stored locally in your browser.</p>
+
+      <div class="manage-top">
+        <input id="new-quiz-name" placeholder="New quiz name (e.g., 'Electronics Basic')" />
+        <button id="create-quiz-btn">Create Quiz</button>
+        <label>
+          Select quiz:
+          <select id="manage-quiz-select"></select>
+        </label>
+        <button id="delete-quiz-btn" class="danger">Delete Selected Quiz</button>
+      </div>
+
+      <form id="add-q-form">
+        <h3>Add Question</h3>
+        <input id="q-text" placeholder="Question text" required />
+        <input id="opt-a" placeholder="Option A" required />
+        <input id="opt-b" placeholder="Option B" required />
+        <input id="opt-c" placeholder="Option C" required />
+        <input id="opt-d" placeholder="Option D" required />
+        <label>
+          Correct option:
+          <select id="correct-opt">
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button type="submit" class="primary">Add Question</button>
+        </div>
+      </form>
+
+      <h4>Questions preview</h4>
+      <div id="questions-list" class="preview"></div>
+
+      <div class="buttons">
+        <button id="manage-back-btn">Back</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
